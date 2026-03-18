@@ -10,12 +10,6 @@ import os
 
 csv_path = "creditcard.csv"
 
-if not os.path.exists(csv_path):
-    print("creditcard.csv not found!")
-    print("Download it from: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud")
-    exit()
-
-print("loading data...")
 df = pd.read_csv(csv_path)
 
 print(f"dataset shape: {df.shape}")
@@ -53,13 +47,11 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-print(f"\ntrain size: {X_train.shape}")
-print(f"test size: {X_test.shape}")
+print(X_train.shape)
+print(X_test.shape)
 print(f"fraud in train: {y_train.sum()} out of {len(y_train)}")
 print(f"fraud in test: {y_test.sum()} out of {len(y_test)}")
 
-
-print("\n--- METHOD 1: Isolation Forest ---")
 
 iso_forest = IsolationForest(
     n_estimators=100,
